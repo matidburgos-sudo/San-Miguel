@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Propuesta Digital San Miguel - final</title>
+<style>
+:root{
+  --bg:#07111f;--text:#f4f8ff;--muted:#a8b7d8;--cyan:#3ee7ff;--blue:#5b7cff;--violet:#9b5cff;--green:#61ffb8;--yellow:#ffd166;--line:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#07111f;}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at 15% 10%, rgba(62,231,255,.16), transparent 28%),radial-gradient(circle at 85% 20%, rgba(155,92,255,.18), transparent 30%),linear-gradient(145deg, var(--bg), #030711 75%);
+  overflow:auto;
+}
+.deck{width:100%;}
+.slide{
+  width:100%;min-height:100svh;position:relative;
+  padding:6vh 6vw 8vh;
+  display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(120deg, rgba(8,18,34,.92), rgba(4,8,17,.96)),radial-gradient(circle at 95% 5%, rgba(91,124,255,.18), transparent 26%);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+}
+.grid{display:grid;gap:24px}.two{grid-template-columns:1.05fr .95fr;align-items:center}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,6.4vw,96px);line-height:.94;letter-spacing:-3.8px;font-weight:850}h2{font-size:clamp(36px,4.6vw,66px);line-height:1.02;letter-spacing:-2.4px;font-weight:820}h3{font-size:clamp(22px,2.1vw,33px);line-height:1.1;font-weight:780}p,li{font-size:clamp(18px,1.36vw,24px);line-height:1.42;color:var(--muted)}ul{margin:16px 0 0 0;padding-left:1.15em}li{margin:8px 0}.eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:3.5px;font-weight:800;color:var(--cyan);margin-bottom:18px}.lead{font-size:clamp(24px,2.1vw,34px);line-height:1.28;color:#dce7ff;margin-top:24px;max-width:1050px}.accent{color:var(--cyan)}.green{color:var(--green)}.violet{color:#c3a6ff}.yellow{color:var(--yellow)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));border:1px solid var(--line);border-radius:28px;padding:28px;min-height:170px;box-shadow:0 24px 80px rgba(0,0,0,.26);backdrop-filter:blur(10px)}.card.small{min-height:128px;padding:22px}.card h3{margin-bottom:12px}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(62,231,255,.25);border-radius:999px;padding:9px 14px;color:#dffbff;background:rgba(62,231,255,.08);font-size:15px;font-weight:750;margin:0 8px 10px 0}.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));margin:28px 0;max-width:780px}.diagram{display:flex;align-items:center;gap:16px;margin-top:26px}.node{flex:1;border:1px solid var(--line);border-radius:24px;padding:22px;background:rgba(255,255,255,.06);min-height:160px;position:relative}.node::before{content:"";position:absolute;inset:0;border-radius:24px;border-top:3px solid rgba(62,231,255,.7);pointer-events:none}.arrow{font-size:34px;color:var(--cyan);font-weight:900}.num{font-size:18px;color:var(--green);font-weight:900;margin-bottom:10px;letter-spacing:1px}.footer{position:absolute;left:6vw;right:6vw;bottom:3.4vh;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.42);font-size:13px;letter-spacing:1px;text-transform:uppercase}.bg-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.22;pointer-events:none}.orb1{width:520px;height:520px;background:var(--cyan);right:-190px;top:-140px}.orb2{width:420px;height:420px;background:var(--violet);left:-160px;bottom:-120px}.quote{font-size:clamp(34px,3.9vw,58px);line-height:1.08;letter-spacing:-2px;font-weight:820;max-width:1120px}.table{border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:28px;background:rgba(255,255,255,.04)}.row{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.cell{padding:18px 22px;color:var(--muted);font-size:19px;line-height:1.35}.head .cell{color:var(--text);font-weight:850;background:rgba(255,255,255,.08)}.big-number{font-size:clamp(92px,10vw,170px);font-weight:900;line-height:.78;letter-spacing:-10px;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.split-line{width:100%;height:1px;background:var(--line);margin:28px 0}.workflow{margin-top:34px;max-width:1120px;border-top:1px solid var(--line)}.flow-row{display:grid;grid-template-columns:150px 1fr 1.1fr;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}.flow-step{font-size:14px;text-transform:uppercase;letter-spacing:2.4px;color:var(--cyan);font-weight:900}.flow-title{font-size:clamp(24px,2.2vw,34px);line-height:1.1;color:var(--text);font-weight:820;letter-spacing:-.8px}.flow-text{font-size:clamp(17px,1.25vw,22px);line-height:1.42;color:var(--muted)}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}.service-panel{border-top:3px solid rgba(62,231,255,.65);padding:24px 2px 0 2px;min-height:310px}.service-panel h3{margin:8px 0 14px 0}.pill{display:inline-block;border-radius:999px;padding:8px 12px;background:rgba(97,255,184,.12);color:var(--green);font-size:14px;font-weight:800;margin-bottom:16px}
+.scroll-note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;background:rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 12px;color:rgba(255,255,255,.72);font-size:12px;backdrop-filter:blur(10px)}
+@media(max-width:900px){
+  .slide{min-height:auto;padding:42px 18px 58px;justify-content:flex-start;overflow:visible}.two,.three,.four,.service-grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr;gap:8px}h1{font-size:clamp(42px,15vw,58px);letter-spacing:-2.2px}h2{font-size:clamp(32px,10vw,44px);letter-spacing:-1.5px}h3{font-size:24px}p,li{font-size:17px;line-height:1.38}.lead{font-size:21px;line-height:1.28;margin-top:18px}.quote{font-size:31px;letter-spacing:-1.2px}.card{padding:20px;border-radius:22px;min-height:auto}.diagram{flex-direction:column;align-items:stretch}.arrow{transform:rotate(90deg);text-align:center}.table{overflow:auto}.row{grid-template-columns:1fr}.cell{font-size:16px;padding:14px 16px}.big-number{font-size:76px;letter-spacing:-5px}.footer{position:static;margin-top:30px}.scroll-note{display:none}.bg-orb{opacity:.13}
+}
+@media print{.slide{page-break-after:always;min-height:100vh}.scroll-note{display:none}}
+</style>
+</head>
+<body>
+<div class="scroll-note">Versión celular: desplazá hacia abajo</div>
+<div class="deck">
+
+
+  <section class="slide">
+    <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+    <div class="eyebrow">Propuesta de servicios digitales</div>
+    <h1>San Miguel<br><span class="accent">ecosistema digital</span><br>de gestión y agenda</h1>
+    <p class="lead">Amplificación positiva, defensa narrativa y activos digitales de pauta para sostener presencia, velocidad y volumen en la conversación pública local.</p>
+    <div class="bar"></div>
+    <div>
+      <span class="tag">Gestión</span><span class="tag">Defensa</span><span class="tag">Pauta</span><span class="tag">Agenda local</span><span class="tag">Distribución</span>
+    </div>
+    <div class="footer"><span>Municipio de San Miguel</span><span>Propuesta comercial</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Punto de partida</div>
+    <h2>El problema no es solo publicar.<br>El problema es <span class="accent">ocupar conversación</span>.</h2>
+    <div class="footer"><span>Diagnóstico</span><span>02</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Objetivo general</div>
+    <h2>Formar una infraestructura digital para <span class="green">amplificar</span>, <span class="accent">defender</span> y <span class="violet">distribuir</span>.</h2>
+    <div class="diagram">
+      <div class="node"><div class="num">01</div><h3>Amplificación positiva</h3><p>Convertir gestión, territorio y resultados en presencia digital sostenida.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">02</div><h3>Defensa narrativa</h3><p>Responder, reencuadrar y equilibrar conversaciones críticas o adversas.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">03</div><h3>Activos de pauta</h3><p>Crear y operar canales tipo medio para publicar, pautar y ampliar alcance.</p></div>
+    </div>
+    <div class="footer"><span>Arquitectura de servicio</span><span>03</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 1</div>
+    <h2>Amplificación positiva de gestión y posicionamiento</h2>
+    <p class="lead">Instalar de forma sostenida una gestión presente, activa, ordenada, cercana y resolutiva.</p>
+    <div class="grid two" style="margin-top:28px">
+      <div class="card">
+        <h3>Ejes de contenido</h3>
+        <ul>
+          <li>Seguridad, prevención y control.</li>
+          <li>Obras, iluminación y espacio público.</li>
+          <li>Salud, desarrollo social y cercanía.</li>
+          <li>Juventud, cultura, deporte y comunidad.</li>
+          <li>Recorridas, testimonios y antes/después.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Función del servicio</h3>
+        <ul>
+          <li>Elegir temas con potencial comunicacional.</li>
+          <li>Transformar gestión en piezas simples y compartibles.</li>
+          <li>Coordinar circulación, primeras interacciones y sembrado en espacios locales.</li>
+          <li>Activar capilaridad en grupos de Facebook, medios locales y comunidades vecinales.</li>
+          <li>Dar continuidad semanal a la agenda positiva.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Amplificación positiva</span><span>04</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 1 · Entregables</div>
+    <h2>De la agenda municipal a la conversación digital</h2>
+    <div class="grid four" style="margin-top:34px">
+      <div class="card small"><h3>Placas noticias</h3><p>Titulares claros, datos y foco local.</p></div>
+      <div class="card small"><h3>Reels breves</h3><p>Gestión en movimiento, recorridas y obras.</p></div>
+      <div class="card small"><h3>Historias</h3><p>Presencia diaria y frecuencia territorial.</p></div>
+      <div class="card small"><h3>Testimonios</h3><p>Vecinos, comerciantes e instituciones.</p></div>
+    </div>
+    <div class="table">
+      <div class="row head"><div class="cell">Necesidad</div><div class="cell">Respuesta</div><div class="cell">Resultado</div></div>
+      <div class="row"><div class="cell">Que se vea gestión</div><div class="cell">Calendario semanal de temas y piezas</div><div class="cell">Presencia constante</div></div>
+      <div class="row"><div class="cell">Que circule</div><div class="cell">Distribución coordinada y pauta selectiva</div><div class="cell">Más alcance y repetición</div></div>
+      <div class="row"><div class="cell">Que se entienda</div><div class="cell">Mensajes simples, visuales y comparables</div><div class="cell">Percepción de orden y acción</div></div>
+    </div>
+    <div class="footer"><span>Contenidos y circulación</span><span>05</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 2</div>
+    <h2>Defensa narrativa, contraste y respuesta rápida</h2>
+    <p class="lead">Reducir el impacto de críticas, ordenar el contexto y evitar que los ataques opositores definan solos la conversación, siempre en coordinación con el equipo local que conduce la estrategia.</p>
+    <div class="grid three" style="margin-top:32px">
+      <div class="card"><h3>Trabajo conjunto</h3><p>El equipo local define prioridades, contexto y sensibilidad política. Nuestro rol es aportar criterio digital, formatos y capacidad de distribución.</p></div>
+      <div class="card"><h3>Matriz de respuesta</h3><p>No todo se responde igual: silencio, aclaración, datos, contraste o saturación positiva.</p></div>
+      <div class="card"><h3>Activación</h3><p>Producción de piezas, circulación coordinada, sembrado en espacios locales y pauta para equilibrar escenarios sensibles.</p></div>
+    </div>
+    <div class="footer"><span>Defensa y contraste</span><span>06</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 2 · Criterio operativo</div>
+    <h2>Rapidez sin improvisación.<br>Respuesta sin sobreactuación.</h2>
+    <div class="diagram">
+      <div class="node"><div class="num">Revisar</div><h3>Tema sensible</h3><p>Evaluar alcance, tono, riesgo y oportunidad de respuesta junto al equipo local.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">Acordar</div><h3>Tipo de respuesta</h3><p>Proponer alternativas y validar con quienes conducen la estrategia política y comunicacional.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="num">Distribuir</div><h3>Volumen útil</h3><p>Activar contenidos, cuentas, medios y pauta según el nivel de riesgo.</p></div>
+    </div>
+    <p class="lead" style="margin-top:36px">La defensa no debe depender de reflejos aislados. Debe funcionar como un sistema de trabajo conjunto: criterio político local, producción rápida, capilaridad digital y distribución ordenada.</p>
+    <div class="footer"><span>Respuesta rápida</span><span>07</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 3</div>
+    <h2>Activos digitales de pauta y agenda local</h2>
+    <p class="lead">Creación, administración y uso de páginas informativas / medios digitales para publicar, pautar, amplificar y disputar conversación pública local.</p>
+    <div class="grid two" style="margin-top:30px">
+      <div class="card">
+        <h3>Qué son</h3>
+        <p>Canales digitales con formato de medio local o página de actualidad, diseñados para distribuir contenido, correr pauta y ampliar conversación más allá de las cuentas oficiales.</p>
+      </div>
+      <div class="card">
+        <h3>Qué no son</h3>
+        <p>No reemplazan la comunicación oficial ni buscan construir medios periodísticos tradicionales. Su función principal es distribución, amplificación, testeo de mensajes y volumen de agenda.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Red de activos digitales</span><span>08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 3 · Funciones</div>
+    <h2>Una red para pautar, instalar y desplazar conversación adversa</h2>
+    <div class="grid three" style="margin-top:32px">
+      <div class="card"><h3>Amplificar</h3><p>Publicar contenidos favorables con lenguaje informativo y empujarlos con pauta segmentada.</p></div>
+      <div class="card"><h3>Disputar agenda</h3><p>Instalar temas propios, preguntas públicas, contrastes y enfoques alternativos.</p></div>
+      <div class="card"><h3>Desplazar ruido</h3><p>Reducir centralidad de temas adversos mediante mayor volumen de contenidos útiles y agenda propia.</p></div>
+    </div>
+    <div class="split-line"></div>
+    <div>
+      <span class="tag">Medios digitales propios</span><span class="tag">Pauta Meta</span><span class="tag">Segmentación local</span><span class="tag">Titulares de actualidad</span><span class="tag">Testeo narrativo</span>
+    </div>
+    <div class="footer"><span>Pauta y agenda local</span><span>09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Vertical 3 · Operación de pauta</div>
+    <h2>La cuenta publicitaria se convierte en una ventaja operativa</h2>
+    <div class="grid two" style="margin-top:30px">
+      <div>
+        <div class="big-number">24/7</div>
+        <p class="lead">Capacidad de publicación, pauta, optimización y ajuste de mensajes según coyuntura.</p>
+      </div>
+      <div class="card">
+        <h3>Incluye implementación total</h3>
+        <ul>
+          <li>Configuración de campañas.</li>
+          <li>Administración de presupuesto.</li>
+          <li>Segmentación geográfica y por intereses.</li>
+          <li>Carga de piezas y variantes.</li>
+          <li>Optimización de rendimiento.</li>
+          <li>Reporte de inversión y resultados.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Implementación publicitaria</span><span>10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Capa transversal</div>
+    <h2>Capilaridad digital y sembrado</h2>
+    <p class="lead">Además de producir piezas, la estrategia necesita circulación. Esta capa lleva temas, contenidos y enfoques a los espacios donde ya conversa la comunidad.</p>
+    <div class="grid two" style="margin-top:30px">
+      <div class="card">
+        <h3>Dónde se trabaja</h3>
+        <ul>
+          <li>Grupos de Facebook de vecinos y comunidades barriales.</li>
+          <li>Medios locales, páginas informativas y cuentas de actualidad.</li>
+          <li>Comentarios en publicaciones relevantes.</li>
+          <li>Reposteos, envíos a administradores y referentes digitales.</li>
+          <li>Espacios de conversación donde un tema puede crecer o equilibrarse.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Para qué sirve</h3>
+        <ul>
+          <li>Amplificar logros de gestión fuera de los canales propios.</li>
+          <li>Sembrar temas, preguntas, placas, links o videos.</li>
+          <li>Dar volumen a una agenda positiva.</li>
+          <li>Contextualizar críticas y abrir enfoques alternativos.</li>
+          <li>Desplazar conversación adversa con mayor presencia local.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split-line"></div>
+    <p class="quote" style="font-size:clamp(30px,3.2vw,48px)">No alcanza con publicar. <span class="accent">Hay que hacer circular.</span></p>
+    <div class="footer"><span>Capilaridad y sembrado</span><span>11</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Modelo de trabajo</div>
+    <h2>Una operación semanal, construida con el equipo local</h2>
+    <p class="lead">La estrategia la conduce San Miguel. Nuestro equipo acompaña con criterio digital, producción, pauta y capacidad operativa para mover agenda con velocidad.</p>
+    <div class="workflow">
+      <div class="flow-row"><div class="flow-step">Semana</div><div class="flow-title">Prioridades</div><div class="flow-text">Reunión breve para ordenar temas, oportunidades, riesgos y piezas necesarias.</div></div>
+      <div class="flow-row"><div class="flow-step">Producción</div><div class="flow-title">Formatos</div><div class="flow-text">Bajada de contenidos positivos, defensivos o informativos según la coyuntura.</div></div>
+      <div class="flow-row"><div class="flow-step">Distribución</div><div class="flow-title">Pauta y activos</div><div class="flow-text">Publicación, pauta, ajustes y circulación desde los activos digitales definidos.</div></div>
+      <div class="flow-row"><div class="flow-step">Lectura</div><div class="flow-title">Aprendizaje</div><div class="flow-text">Revisión de desempeño y sugerencias para mejorar mensajes, formatos y segmentaciones.</div></div>
+    </div>
+    <div class="footer"><span>Funcionamiento</span><span>12</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Entregables mensuales</div>
+    <h2>Qué recibe el municipio</h2>
+    <p class="lead">La estrategia general la define el equipo local. Nosotros sugerimos, opinamos, producimos e implementamos en coordinación permanente.</p>
+    <div class="grid four" style="margin-top:28px">
+      <div class="card small"><h3>Acompañamiento</h3><p>Criterio digital, sugerencias de agenda y alternativas de respuesta.</p></div>
+      <div class="card small"><h3>Contenidos</h3><p>Piezas positivas, defensivas, comparativas e informativas.</p></div>
+      <div class="card small"><h3>Activos</h3><p>Administración de páginas / medios digitales de distribución.</p></div>
+      <div class="card small"><h3>Pauta</h3><p>Implementación, optimización y reporte de campañas.</p></div>
+    </div>
+    <div class="grid three" style="margin-top:22px">
+      <div class="card small"><h3>Coordinación</h3><p>Trabajo conjunto con el equipo que conduce la estrategia.</p></div>
+      <div class="card small"><h3>Circulación</h3><p>Publicación, distribución y activación de pauta según prioridades.</p></div>
+      <div class="card small"><h3>Reporte</h3><p>Resumen de temas, inversión, alcance, aprendizajes y recomendaciones.</p></div>
+    </div>
+    <div class="footer"><span>Alcance del servicio</span><span>13</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Modalidad comercial</div>
+    <h2>Contratación por verticales de servicio</h2>
+    <p class="lead">Cada vertical puede contratarse por separado, sumarse de manera progresiva o integrarse en una operación completa. El servicio se cobra por capacidad estratégica y operativa, no por cantidad de piezas.</p>
+    <div class="service-grid">
+      <div class="service-panel">
+        <span class="pill">Vertical 1</span>
+        <h3>Amplificación positiva</h3>
+        <p>Servicio orientado a instalar gestión, presencia territorial, cercanía y resultados de gobierno.</p>
+        <ul>
+          <li>Agenda positiva de temas.</li>
+          <li>Bajada de contenidos de gestión.</li>
+          <li>Formatos para circulación digital.</li>
+          <li>Coordinación con el equipo local.</li>
+        </ul>
+      </div>
+      <div class="service-panel">
+        <span class="pill">Vertical 2</span>
+        <h3>Defensa y contraste</h3>
+        <p>Servicio orientado a responder, reencuadrar y equilibrar conversaciones críticas o ataques opositores.</p>
+        <ul>
+          <li>Criterio de respuesta junto al equipo local.</li>
+          <li>Contenidos defensivos y comparativos.</li>
+          <li>Activación ante coyunturas sensibles.</li>
+          <li>Distribución ordenada de argumentos.</li>
+        </ul>
+      </div>
+      <div class="service-panel">
+        <span class="pill">Vertical 3</span>
+        <h3>Activos digitales y pauta</h3>
+        <p>Servicio orientado a crear y operar medios digitales propios para publicar, pautar y ampliar conversación.</p>
+        <ul>
+          <li>Creación / administración de activos.</li>
+          <li>Implementación total de pauta.</li>
+          <li>Segmentación y optimización.</li>
+          <li>Reporte de inversión y resultados.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:28px;min-height:auto;padding:24px 28px;border-color:rgba(62,231,255,.34);background:linear-gradient(90deg,rgba(62,231,255,.11),rgba(155,92,255,.08));">
+      <h3>Modalidad integral: las tres verticales trabajando juntas</h3>
+      <p>Amplificación positiva + defensa narrativa + activos digitales de pauta. Esta modalidad permite operar con más coherencia, velocidad y volumen, manteniendo siempre la coordinación con el equipo local que define la estrategia.</p>
+    </div>
+    <div class="footer"><span>Servicios contratables</span><span>14</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Pricing</div>
+    <h2>Honorarios mensuales por vertical y por combinación</h2>
+    <p class="lead">Los valores corresponden al servicio mensual. La inversión publicitaria se presupuesta y ejecuta aparte.</p>
+    <div class="grid three" style="margin-top:30px">
+      <div class="card small" style="border-color:rgba(97,255,184,.32)"><div class="num">Vertical 1</div><h3>Amplificación positiva</h3><p><span class="green" style="font-size:34px;font-weight:900">USD 3.500</span><br>mensuales</p></div>
+      <div class="card small" style="border-color:rgba(62,231,255,.32)"><div class="num">Vertical 2</div><h3>Defensa y contraste</h3><p><span class="accent" style="font-size:34px;font-weight:900">USD 4.000</span><br>mensuales</p></div>
+      <div class="card small" style="border-color:rgba(155,92,255,.36)"><div class="num">Vertical 3</div><h3>Activos digitales y pauta</h3><p><span class="violet" style="font-size:34px;font-weight:900">USD 3.500</span><br>mensuales + pauta</p></div>
+    </div>
+    <div class="table" style="margin-top:30px">
+      <div class="row head"><div class="cell">Modalidad</div><div class="cell">Incluye</div><div class="cell">Honorarios</div></div>
+      <div class="row"><div class="cell"><strong>Modalidad integrada 1 + 2</strong></div><div class="cell">Amplificación positiva + defensa y contraste</div><div class="cell"><strong>USD 6.500</strong></div></div>
+      <div class="row"><div class="cell"><strong>Modalidad integrada 1 + 3</strong></div><div class="cell">Amplificación positiva + activos digitales y pauta</div><div class="cell"><strong>USD 6.000 + pauta</strong></div></div>
+      <div class="row"><div class="cell"><strong>Modalidad integrada 2 + 3</strong></div><div class="cell">Defensa y contraste + activos digitales y pauta</div><div class="cell"><strong>USD 6.500 + pauta</strong></div></div>
+      <div class="row"><div class="cell"><strong>Modalidad integral</strong></div><div class="cell">Verticales 1 + 2 + 3</div><div class="cell"><strong>USD 8.500 + pauta</strong></div></div>
+    </div>
+    <div class="card" style="margin-top:24px;min-height:auto;padding:22px 26px;border-color:rgba(62,231,255,.34);background:linear-gradient(90deg,rgba(62,231,255,.11),rgba(155,92,255,.08));">
+      <h3>Las verticales pueden contratarse de forma individual o integrada</h3>
+      <p>La contratación integrada permite ordenar mejor la coordinación entre estrategia, respuesta, circulación y pauta, manteniendo siempre la inversión publicitaria como presupuesto separado.</p>
+    </div>
+    <div class="footer"><span>Honorarios mensuales</span><span>15</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Próximos pasos</div>
+    <h2>Reunión de trabajo para definir alcance, prioridades y forma de implementación</h2>
+    <p class="lead">La siguiente instancia debería ser una reunión con el equipo local para acordar cómo se integraría este servicio a la estrategia que ya vienen conduciendo.</p>
+    <div class="workflow">
+      <div class="flow-row"><div class="flow-step">01</div><div class="flow-title">Alinear objetivos</div><div class="flow-text">Qué necesita San Miguel: amplificación, defensa, pauta, activos digitales o una combinación gradual.</div></div>
+      <div class="flow-row"><div class="flow-step">02</div><div class="flow-title">Definir modalidad</div><div class="flow-text">Alcance mensual, ritmo de coordinación, activos a crear, circuito de aprobación y rol de cada equipo.</div></div>
+      <div class="flow-row"><div class="flow-step">03</div><div class="flow-title">Armar propuesta final</div><div class="flow-text">Con esa definición, se confirma la modalidad elegida y se ordena el esquema operativo de inicio.</div></div>
+    </div>
+    <div class="footer"><span>Definición conjunta</span><span>16</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Idea fuerza</div>
+    <p class="quote">La comunicación oficial permite informar.<br><span class="accent">La red digital permite distribuir, amplificar y disputar conversación.</span></p>
+    <div class="bar"></div>
+    <div class="footer"><span>Cierre estratégico</span><span>17</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+    <h2>Una operación digital para que San Miguel tenga más presencia, más velocidad y más capacidad de respuesta.</h2>
+    <p class="lead">Gestión visible. Defensa ordenada. Pauta inteligente. Agenda local con volumen.</p>
+    <div class="bar"></div>
+    <div>
+      <span class="tag">Amplificar</span><span class="tag">Defender</span><span class="tag">Pautar</span><span class="tag">Instalar</span><span class="tag">Medir</span>
+    </div>
+    <div class="footer"><span>Propuesta digital San Miguel</span><span>17</span></div>
+  </section>
+
+
+</div>
+</body>
+</html>
